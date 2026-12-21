@@ -10,3 +10,4 @@ server/backups/*.json
 *.log
 .mvn/wrapper/maven-wrapper.jar
 client/.vite/
+.vscode/*
