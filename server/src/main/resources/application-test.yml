@@ -1,0 +1,25 @@
+spring:
+  mail:
+    username: ""
+    password: ""
+  task:
+    scheduling:
+      enabled: false
+
+lms:
+  jwt:
+    secret: test-jwt-secret-key-must-be-32bytes!!
+    expiry-ms: 86400000
+  frontend-url: http://localhost:5173
+  prod: false
+  fine:
+    overdue-per-day: 20
+    damage-per-level: 100
+  auth-epoch: 1
+  backup-dir: target/test-backups
+
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.14

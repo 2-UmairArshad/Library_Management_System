@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  application:
+    name: lms-server
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/lms}
+      auto-index-creation: true
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+
+lms:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-jwt-secret-key-32b}
+    expiry-ms: ${JWT_EXPIRY_MS:86400000}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  prod: ${PROD:false}
+  mail-from: ${MAIL_FROM:lms@localhost}
+  fine:
+    overdue-per-day: ${FINE_OVERDUE_PER_DAY:20}
+    damage-per-level: ${FINE_DAMAGE_PER_LEVEL:100}
+  auth-epoch: ${AUTH_EPOCH:1}
+  token-aes-key: ${TOKEN_AES_KEY:}
+  backup-dir: ${BACKUP_DIR:backups}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.uet.lms: INFO

@@ -1,0 +1,12 @@
+.env
+**/target/
+**/node_modules/
+**/dist/
+**/.idea/
+**/*.iml
+server/backups/*.json
+!server/backups/.gitkeep
+.DS_Store
+*.log
+.mvn/wrapper/maven-wrapper.jar
+client/.vite/
